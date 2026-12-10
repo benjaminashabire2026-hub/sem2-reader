@@ -2,15 +2,55 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101b2b"><title>BENJVMIN243 SEM2 Reader</title>
 <style>
-:root{color-scheme:dark;font:16px system-ui;background:#0b1421;color:#eaf0f7}
-body{margin:0}header{padding:20px;background:#101d2d;position:sticky;top:0;border-bottom:1px solid #30445b}
-h1{margin:0;font-size:1.3rem}header p{margin:5px 0 0;color:#9eb1c5;font-size:.85rem}
-main{max-width:950px;margin:auto;padding:20px}#status{color:#a9f35b}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;background:#132235;border:1px solid #30445b;border-radius:12px;padding:18px}
-</style></head><body><header><h1>BENJVMIN243 · SEMESTER 2</h1><p>Botany + Biochemistry learning reader</p></header>
-<main><p id="status">Loading course text…</p><pre id="content"></pre></main>
+:root{color-scheme:dark;font:16px system-ui;background:#0b1421;color:#eaf0f7;--panel:#132235;--line:#30445b;--muted:#a9bbce;--accent:#9be36b}
+*{box-sizing:border-box}body{margin:0}header{padding:18px 20px;background:#101d2d;position:sticky;top:0;border-bottom:1px solid var(--line);z-index:2}
+h1{margin:0;font-size:1.25rem}header p{margin:5px 0 0;color:var(--muted);font-size:.85rem}
+main{max-width:950px;margin:auto;padding:18px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+button{font:inherit;color:inherit;background:#20364e;border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+button.active,button.primary{background:#31552e;border-color:#6d9b54}button:disabled{opacity:.5;cursor:default}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+#status{color:var(--accent)}#content{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:.95rem}
+.small{color:var(--muted);font-size:.86rem}.timer{font-size:1.5rem;font-weight:700;color:var(--accent)}.options{display:grid;gap:9px;margin:16px 0}
+.option{text-align:left;width:100%;background:#182d43}.option.chosen{outline:2px solid var(--accent)}
+.feedback{padding:12px;border-radius:10px;background:#1b3043;line-height:1.5;margin:12px 0}
+progress{width:100%;height:9px;accent-color:var(--accent)}
+@media(min-width:700px){main{padding:26px}}
+</style></head><body>
+<header><h1>BENJVMIN243 · SEMESTER 2</h1><p>Botany + Biochemistry learning reader</p></header>
+<main>
+ <nav class="tabs"><button class="active" id="readTab">Course Reader</button><button id="quizTab">Timed Quiz</button></nav>
+ <section id="reader"><p id="status">Loading extracted course content…</p><div class="panel"><div id="content">The reader will display extracted lecture text here.</div></div></section>
+ <section id="quiz" hidden><div class="panel">
+  <div class="small" id="quizMeta">Loading quiz…</div><progress id="progress" value="0" max="10"></progress>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0"><span class="small" id="counter">Question 1</span><span class="timer" id="timer">20s</span></div>
+  <h2 id="prompt" style="font-size:1.1rem;line-height:1.45">Loading…</h2>
+  <div class="options" id="options"></div><div id="feedback" class="feedback" hidden></div>
+  <div style="display:flex;gap:10px;justify-content:space-between"><button id="restart">Restart</button><button class="primary" id="next" disabled>Next question</button></div>
+  <div id="result" hidden></div>
+ </div></section>
+</main>
 <script>
-fetch('data/extracted_course_text.md').then(r=>{if(!r.ok)throw Error('Course text has not been extracted yet.');return r.text()})
-.then(t=>{document.querySelector('#status').textContent='Course text loaded';document.querySelector('#content').textContent=t})
-.catch(e=>{document.querySelector('#status').textContent='Course material transfer pending';document.querySelector('#content').textContent='The Android reader shell is ready. Upload the original Botany and Biochemistry files into source_materials/ and run the Extract and Build APK workflow. The workflow extracts text from PDF, PPTX and DOCX files before packaging the APK.'});
+const $=s=>document.querySelector(s);let quiz=null,index=0,score=0,selected=null,locked=false,remaining=20,clock=null;
+function tab(which){const q=which==='quiz';$('#reader').hidden=q;$('#quiz').hidden=!q;$('#readTab').classList.toggle('active',!q);$('#quizTab').classList.toggle('active',q)}
+$('#readTab').onclick=()=>tab('read');$('#quizTab').onclick=()=>tab('quiz');
+fetch('data/extracted_course_text.md').then(r=>{if(!r.ok)throw Error('Course text has not been transferred into this repository yet.');return r.text()})
+.then(t=>{$('#status').textContent='Extracted course content loaded';$('#content').textContent=t})
+.catch(e=>{$('#status').textContent='Course text transfer pending';$('#content').textContent='The reader shell is ready. The original lecture files still need to be placed in source_materials/ so GitHub Actions can extract and package them.'});
+fetch('data/quiz.json').then(r=>r.json()).then(q=>{quiz=q;$('#quizMeta').textContent=q.title+' · '+q.secondsPerQuestion+' seconds per question';start()})
+.catch(()=>{$('#quizMeta').textContent='Quiz content unavailable';$('#prompt').textContent='The quiz file could not be loaded.'});
+function start(){clearInterval(clock);index=0;score=0;showQuestion()}
+function showQuestion(){
+ if(!quiz)return;locked=false;selected=null;remaining=quiz.secondsPerQuestion;const q=quiz.questions[index];
+ $('#progress').max=quiz.questions.length;$('#progress').value=index;$('#counter').textContent='Question '+(index+1)+' of '+quiz.questions.length+' · '+q.subject+' / '+q.chapter;
+ $('#prompt').textContent=q.prompt;$('#timer').textContent=remaining+'s';$('#feedback').hidden=true;$('#next').disabled=true;$('#next').textContent=index===quiz.questions.length-1?'See results':'Next question';$('#result').hidden=true;
+ $('#options').innerHTML='';q.options.forEach((option,i)=>{const b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+option;b.onclick=()=>answer(i);$('#options').appendChild(b)});
+ clock=setInterval(()=>{if(locked)return;remaining--;$('#timer').textContent=remaining+'s';if(remaining<=0)answer(-1)},1000)
+}
+function answer(choice){if(locked)return;locked=true;clearInterval(clock);const q=quiz.questions[index];selected=choice;if(choice===q.answer)score++;
+ [...$('#options').children].forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add('chosen')});
+ $('#feedback').hidden=false;$('#feedback').textContent=(choice===q.answer?'Correct. ':'Not quite. Correct answer: '+q.options[q.answer]+'. ')+q.explanation;$('#next').disabled=false;$('#timer').textContent='—';$('#progress').value=index+1
+}
+$('#next').onclick=()=>{if(!locked)return;if(index<quiz.questions.length-1){index++;showQuestion()}else finish()};
+function finish(){clearInterval(clock);$('#prompt').textContent='Quiz complete';$('#options').innerHTML='';$('#feedback').hidden=true;$('#counter').textContent='Your result';$('#timer').textContent='';$('#result').hidden=false;$('#result').textContent='Score: '+score+' / '+quiz.questions.length+' ('+Math.round(score/quiz.questions.length*100)+'%). Press Restart to try again.';$('#next').disabled=true;$('#progress').value=quiz.questions.length}
+$('#restart').onclick=()=>{if(quiz)start()};
 </script></body></html>
