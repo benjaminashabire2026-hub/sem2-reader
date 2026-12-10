@@ -13,13 +13,15 @@ button.active,button.primary{background:#31552e;border-color:#6d9b54}button:disa
 .small{color:var(--muted);font-size:.86rem}.timer{font-size:1.5rem;font-weight:700;color:var(--accent)}.options{display:grid;gap:9px;margin:16px 0}
 .option{text-align:left;width:100%;background:#182d43}.option.chosen{outline:2px solid var(--accent)}
 .feedback{padding:12px;border-radius:10px;background:#1b3043;line-height:1.5;margin:12px 0}
+.video-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}.video-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000}.video-card h3{font-size:1rem;margin:10px 0 5px}.video-card p{margin:6px 0;line-height:1.5}.video-tag{color:var(--accent);font-size:.8rem;font-weight:700}
 progress{width:100%;height:9px;accent-color:var(--accent)}
 @media(min-width:700px){main{padding:26px}}
 </style></head><body>
 <header><h1>BENJVMIN243 · SEMESTER 2</h1><p>Botany + Biochemistry learning reader</p></header>
 <main>
- <nav class="tabs"><button class="active" id="readTab">Course Reader</button><button id="quizTab">Timed Quiz</button></nav>
+ <nav class="tabs"><button class="active" id="readTab">Course Reader</button><button id="videosTab">Video Lessons</button><button id="quizTab">Timed Quiz</button></nav>
  <section id="reader"><p id="status">Loading extracted course content…</p><div class="panel"><div id="content">The reader will display extracted lecture text here.</div></div></section>
+ <section id="videos" hidden><p class="small">Watch the selected lesson here. Choose a subject below to filter the library.</p><div class="tabs" id="videoFilters"><button class="active" data-filter="All">All</button><button data-filter="Botany">Botany</button><button data-filter="Biochemistry">Biochemistry</button></div><div id="videoList"></div></section>
  <section id="quiz" hidden><div class="panel">
   <div class="small" id="quizMeta">Loading quiz…</div><progress id="progress" value="0" max="10"></progress>
   <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0"><span class="small" id="counter">Question 1</span><span class="timer" id="timer">20s</span></div>
@@ -31,11 +33,15 @@ progress{width:100%;height:9px;accent-color:var(--accent)}
 </main>
 <script>
 const $=s=>document.querySelector(s);let quiz=null,index=0,score=0,selected=null,locked=false,remaining=20,clock=null;
-function tab(which){const q=which==='quiz';$('#reader').hidden=q;$('#quiz').hidden=!q;$('#readTab').classList.toggle('active',!q);$('#quizTab').classList.toggle('active',q)}
-$('#readTab').onclick=()=>tab('read');$('#quizTab').onclick=()=>tab('quiz');
+function tab(which){const q=which==='quiz',v=which==='videos';$('#reader').hidden=q||v;$('#quiz').hidden=!q;$('#videos').hidden=!v;$('#readTab').classList.toggle('active',!q&&!v);$('#quizTab').classList.toggle('active',q);$('#videosTab').classList.toggle('active',v)}
+$('#readTab').onclick=()=>tab('read');$('#quizTab').onclick=()=>tab('quiz');$('#videosTab').onclick=()=>tab('videos');
 fetch('data/extracted_course_text.md').then(r=>{if(!r.ok)throw Error('Course text has not been transferred into this repository yet.');return r.text()})
 .then(t=>{$('#status').textContent='Extracted course content loaded';$('#content').textContent=t})
 .catch(e=>{$('#status').textContent='Course text transfer pending';$('#content').textContent='The reader shell is ready. The original lecture files still need to be placed in source_materials/ so GitHub Actions can extract and package them.'});
+let videoItems=[];let videoFilter='All';
+fetch('data/videos.json').then(r=>r.json()).then(data=>{videoItems=data.videos||[];renderVideos()}).catch(()=>{$('#videoList').textContent='Video library could not be loaded.'});
+function renderVideos(){const host=$('#videoList');host.innerHTML='';videoItems.filter(v=>videoFilter==='All'||v.subject===videoFilter).forEach(v=>{const card=document.createElement('article');card.className='video-card';const frame=document.createElement('iframe');frame.className='video-frame';frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v.youtubeId);frame.title=v.title;frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;const tag=document.createElement('div');tag.className='video-tag';tag.textContent=v.subject+' · '+v.topic;const h=document.createElement('h3');h.textContent=v.title;const meta=document.createElement('p');meta.className='small';meta.textContent=v.channel+' · '+v.duration;const why=document.createElement('p');why.textContent=v.why;const link=document.createElement('p');link.innerHTML='<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+encodeURIComponent(v.youtubeId)+'">Open on YouTube</a>';card.append(frame,tag,h,meta,why,link);host.appendChild(card)})}
+document.querySelectorAll('#videoFilters button').forEach(b=>b.onclick=()=>{videoFilter=b.dataset.filter;document.querySelectorAll('#videoFilters button').forEach(x=>x.classList.toggle('active',x===b));renderVideos()});
 fetch('data/quiz.json').then(r=>r.json()).then(q=>{quiz=q;$('#quizMeta').textContent=q.title+' · '+q.secondsPerQuestion+' seconds per question';start()})
 .catch(()=>{$('#quizMeta').textContent='Quiz content unavailable';$('#prompt').textContent='The quiz file could not be loaded.'});
 function start(){clearInterval(clock);index=0;score=0;showQuestion()}
