@@ -1,14 +1,16 @@
 # BENJVMIN243 SEM2 Reader
 
-Android reader for Semester 2 Botany and Biochemistry course materials.
+Dedicated Android learning reader for Semester 2 Botany and Biochemistry.
 
-## Build status
-This repository is the dedicated destination for the Android project. The Android source project and original course archives are being transferred from the prepared project bundle. No APK is published until GitHub Actions completes a successful Android build.
+## Current repository state
+- Native Android WebView shell and Gradle project are committed.
+- GitHub Actions workflow extracts readable text from PDF, PowerPoint and Word files, then builds a debug APK.
+- **The original course archives have not yet been transferred into this repository**, so extracted text is not yet populated with your lecture content.
 
-## Intended contents
-- Offline Botany and Biochemistry reader
-- Original course files retained in source backups
-- Android Studio project
-- GitHub Actions debug APK build
+## Add the course materials
+Place supplied Botany and Biochemistry source files under `source_materials/`. Supported formats: PDF, PPTX, DOCX, TXT and Markdown. Then push the files. GitHub Actions will extract text into `app/src/main/assets/www/data/extracted_course_text.md`, build the Android APK and publish it as an artifact.
 
-See [Android build notes](README_ANDROID_BUILD.md) once the Android source is present.
+Scanned PDFs may contain no selectable text; preserve their original visual content separately for viewing in the reader.
+
+## Build
+Open **Actions → SEM2 Reader — Extract Text and Build APK → Run workflow**. Download `BENJVMIN243-SEM2-Reader-APK` after a successful run.
