@@ -1,0 +1,136 @@
+{
+  "title": "BENJVMIN243 SEM2 — Botany & Biochemistry",
+  "secondsPerQuestion": 20,
+  "questions": [
+    {
+      "subject": "Botany",
+      "chapter": "BOT1208 Carbohydrate Metabolism",
+      "prompt": "What is the most common form in which carbon or sugar is translocated through the phloem?",
+      "options": [
+        "Glucose",
+        "Sucrose",
+        "Starch",
+        "Cellulose"
+      ],
+      "answer": 1,
+      "explanation": "The BOT1208 notes identify sucrose as the most common translocated form of carbon or sugar in the phloem."
+    },
+    {
+      "subject": "Botany",
+      "chapter": "BOT1208 Carbohydrate Metabolism",
+      "prompt": "What proportion of triose phosphates formed in the Calvin cycle is used to regenerate ribulose 1,5-bisphosphate?",
+      "options": [
+        "One sixth",
+        "One half",
+        "Five sixths",
+        "All of them"
+      ],
+      "answer": 2,
+      "explanation": "The notes state that five sixths regenerate ribulose 1,5-bisphosphate; the remainder may be used for starch or sucrose synthesis."
+    },
+    {
+      "subject": "Botany",
+      "chapter": "BOT1208 Carbohydrate Metabolism",
+      "prompt": "Which activated glucose donor is used in starch synthesis in the chloroplast?",
+      "options": [
+        "UDP-glucose",
+        "ADP-glucose",
+        "Glucose-6-phosphate",
+        "Fructose-6-phosphate"
+      ],
+      "answer": 1,
+      "explanation": "The notes describe ADP-glucose formation from glucose-1-phosphate and ATP, followed by donation of glucose units to starch."
+    },
+    {
+      "subject": "Botany",
+      "chapter": "BOT1208 Carbohydrate Metabolism",
+      "prompt": "What precursor does cellulose synthase use to build cellulose?",
+      "options": [
+        "UDP-glucose",
+        "ADP-glucose",
+        "Ribulose-1,5-bisphosphate",
+        "Sucrose-6-phosphate"
+      ],
+      "answer": 0,
+      "explanation": "The notes state that cellulose synthase uses UDP-glucose to synthesize cellulose for the cell wall."
+    },
+    {
+      "subject": "Botany",
+      "chapter": "BOT1208 Plant Respiration",
+      "prompt": "What term describes the increase in respiration rate for every 10°C rise in temperature?",
+      "options": [
+        "Climacteric",
+        "Q10 temperature coefficient",
+        "Photorespiration",
+        "Compensation point"
+      ],
+      "answer": 1,
+      "explanation": "The notes call the increase in respiration rate for every 10°C increase the temperature coefficient Q10."
+    },
+    {
+      "subject": "Biochemistry",
+      "chapter": "Enzyme Mechanisms",
+      "prompt": "Which set of catalytic mechanisms is listed in the Enzyme Mechanisms lecture?",
+      "options": [
+        "Acid-base, covalent and metal-ion catalysis",
+        "Glycolytic, oxidative and reductive catalysis",
+        "Diffusion, osmosis and filtration",
+        "Phosphorylation, methylation and acetylation"
+      ],
+      "answer": 0,
+      "explanation": "The lecture lists acid-base catalysis, covalent catalysis and metal-ion catalysis."
+    },
+    {
+      "subject": "Biochemistry",
+      "chapter": "Phospholipid Metabolism",
+      "prompt": "Phospholipids are described as the major class of which cellular component?",
+      "options": [
+        "Nucleic acids",
+        "Membrane lipids",
+        "Storage carbohydrates",
+        "Ribosomal proteins"
+      ],
+      "answer": 1,
+      "explanation": "The PHOSPHOLIPID METABOLISM slides state that phospholipids are the major class of membrane lipids."
+    },
+    {
+      "subject": "Biochemistry",
+      "chapter": "Eicosanoids",
+      "prompt": "According to the lecture, eicosanoids are formed from which fatty-acid group?",
+      "options": [
+        "Saturated 8-carbon fatty acids",
+        "20- and 22-carbon polyunsaturated fatty acids",
+        "Only 16-carbon monounsaturated fatty acids",
+        "Short-chain volatile fatty acids"
+      ],
+      "answer": 1,
+      "explanation": "The EICOSANOIDS slides state that eicosanoids are formed from 20- and 22-carbon polyunsaturated fatty acids."
+    },
+    {
+      "subject": "Botany",
+      "chapter": "BOT1208 Plant Respiration",
+      "prompt": "Which two products are named as products of fermentative metabolism under anoxic conditions?",
+      "options": [
+        "Glucose and sucrose",
+        "Lactic acid and ethanol",
+        "Starch and cellulose",
+        "Oxygen and carbon dioxide"
+      ],
+      "answer": 1,
+      "explanation": "The BOT1208 respiration notes warn that anoxic conditions can lead to fermentative metabolism producing lactic acid and ethanol."
+    },
+    {
+      "subject": "Botany",
+      "chapter": "BOT1208 Plant Respiration",
+      "prompt": "Which statement about tissue age and respiration is supported by the lecture notes?",
+      "options": [
+        "Younger tissues generally have higher respiration rates due to higher metabolic activity",
+        "Stems always have the highest respiration rates",
+        "Young tissues do not respire",
+        "Respiration is unrelated to tissue age"
+      ],
+      "answer": 0,
+      "explanation": "The notes say younger tissues have higher respiration rates due to higher metabolic activity, and that stems generally have the lowest rates."
+    }
+  ]
+}
