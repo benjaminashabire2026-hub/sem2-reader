@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b2b"><title>BENJVMIN243 SEM2 Reader</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#0b1421;color:#eaf0f7}
+body{margin:0}header{padding:20px;background:#101d2d;position:sticky;top:0;border-bottom:1px solid #30445b}
+h1{margin:0;font-size:1.3rem}header p{margin:5px 0 0;color:#9eb1c5;font-size:.85rem}
+main{max-width:950px;margin:auto;padding:20px}#status{color:#a9f35b}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;background:#132235;border:1px solid #30445b;border-radius:12px;padding:18px}
+</style></head><body><header><h1>BENJVMIN243 · SEMESTER 2</h1><p>Botany + Biochemistry learning reader</p></header>
+<main><p id="status">Loading course text…</p><pre id="content"></pre></main>
+<script>
+fetch('data/extracted_course_text.md').then(r=>{if(!r.ok)throw Error('Course text has not been extracted yet.');return r.text()})
+.then(t=>{document.querySelector('#status').textContent='Course text loaded';document.querySelector('#content').textContent=t})
+.catch(e=>{document.querySelector('#status').textContent='Course material transfer pending';document.querySelector('#content').textContent='The Android reader shell is ready. Upload the original Botany and Biochemistry files into source_materials/ and run the Extract and Build APK workflow. The workflow extracts text from PDF, PPTX and DOCX files before packaging the APK.'});
+</script></body></html>
