@@ -1,0 +1,96 @@
+{
+  "title": "BENJVMIN243 · Video Library",
+  "note": "Curated supplementary teaching videos matched to the uploaded Semester 2 topics. Videos stream from their original YouTube publishers; an internet connection is required.",
+  "videos": [
+    {
+      "subject": "Botany",
+      "topic": "Photosynthesis and plant respiration",
+      "title": "Photosynthesis and Cellular Respiration · Crash Course Botany #5",
+      "channel": "CrashCourse",
+      "youtubeId": "WzOrF5W4l3Q",
+      "duration": "13 min",
+      "why": "Matches the Botany notes on photosynthesis, carbohydrate production and respiration."
+    },
+    {
+      "subject": "Botany",
+      "topic": "Plant tissues, stomata and water movement",
+      "title": "What Do These Creepy Plant Mouths Do? (Plant Tissues) · Crash Course Botany #4",
+      "channel": "CrashCourse",
+      "youtubeId": "pqosCR6J2qo",
+      "duration": "13 min",
+      "why": "Supports the plant-function notes on tissues, stomata and transport."
+    },
+    {
+      "subject": "Biochemistry",
+      "topic": "Enzyme mechanisms and inhibition",
+      "title": "Biochemistry · Enzyme Inhibition",
+      "channel": "Ninja Nerd",
+      "youtubeId": "jJUoQMLMV2E",
+      "duration": "33 min",
+      "why": "Supplementary explanation of enzyme inhibition and its effects on enzyme kinetics."
+    },
+    {
+      "subject": "Biochemistry",
+      "topic": "Carbohydrate metabolism and glycolysis",
+      "title": "Metabolism · Glycolysis",
+      "channel": "Ninja Nerd",
+      "youtubeId": "gggC9vctvBQ",
+      "duration": "34 min",
+      "why": "Matches the carbohydrate metabolism lecture material and explains the glycolytic pathway."
+    },
+    {
+      "subject": "Biochemistry",
+      "topic": "Aerobic carbohydrate metabolism",
+      "title": "Metabolism · The Krebs Cycle",
+      "channel": "Ninja Nerd",
+      "youtubeId": "rr7IRYLqleg",
+      "duration": "32 min",
+      "why": "Explains the citric acid cycle and its role in energy metabolism."
+    },
+    {
+      "subject": "Biochemistry",
+      "topic": "Biological oxidation and ATP production",
+      "title": "Metabolism · Electron Transport Chain: Overview",
+      "channel": "Ninja Nerd",
+      "youtubeId": "AsD0hOkVZXU",
+      "duration": "31 min",
+      "why": "Supports revision of electron transfer, oxidative phosphorylation and ATP synthesis."
+    },
+    {
+      "subject": "Biochemistry",
+      "topic": "Lipogenesis and fatty-acid synthesis",
+      "title": "Metabolism · Fatty Acid Synthesis: Part 1",
+      "channel": "Ninja Nerd",
+      "youtubeId": "nBFSz63T1c0",
+      "duration": "22 min",
+      "why": "Directly related to the uploaded lipogenesis lecture."
+    },
+    {
+      "subject": "Biochemistry",
+      "topic": "Cholesterol and lipoprotein metabolism",
+      "title": "Metabolism · Cholesterol Metabolism",
+      "channel": "Ninja Nerd",
+      "youtubeId": "nurZ2nNovp8",
+      "duration": "28 min",
+      "why": "Matches the uploaded cholesterol metabolism presentation."
+    },
+    {
+      "subject": "Biochemistry",
+      "topic": "Lipid transport and lipoproteins",
+      "title": "Metabolism · Lipoprotein Metabolism",
+      "channel": "Ninja Nerd",
+      "youtubeId": "wQY0xpwqPfQ",
+      "duration": "64 min",
+      "why": "Useful background for lipid digestion, transport and cholesterol handling."
+    },
+    {
+      "subject": "Biochemistry",
+      "topic": "Amino-acid catabolism and nitrogen handling",
+      "title": "Metabolism · Amino Acid Metabolism",
+      "channel": "Ninja Nerd",
+      "youtubeId": "0M-B2dOfcUo",
+      "duration": "27 min",
+      "why": "Matches the amino-acid catabolism and synthesis lecture themes; use as supporting explanation, not a replacement for the course notes."
+    }
+  ]
+}
