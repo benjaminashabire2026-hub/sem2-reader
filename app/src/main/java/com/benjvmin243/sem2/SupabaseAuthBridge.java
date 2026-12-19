@@ -15,6 +15,7 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLEncoder;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
@@ -85,7 +86,7 @@ public final class SupabaseAuthBridge {
                 JSONObject data = new JSONObject().put("full_name", fullName.trim());
                 JSONObject body = new JSONObject().put("email", userEmail.trim())
                     .put("password", password).put("data", data);
-                JSONObject result = request("signup", body, null);
+                JSONObject result = request("signup?redirect_to=" + URLEncoder.encode(REDIRECT_URI, "UTF-8"), body, null);
                 if (result.has("access_token")) session(result);
                 notifyPage(result.has("access_token") ? "Account created and signed in." :
                     "Registration submitted. Check your email to verify your account.", true);
@@ -125,8 +126,16 @@ public final class SupabaseAuthBridge {
             try {
                 String error = uri.getQueryParameter("error_description");
                 if (error != null) throw new IllegalStateException(error);
+                String tokenHash = uri.getQueryParameter("token_hash");
+                if (tokenHash != null) {
+                    String type = uri.getQueryParameter("type");
+                    JSONObject verifyBody = new JSONObject().put("token_hash", tokenHash).put("type", type == null ? "signup" : type);
+                    session(request("verify", verifyBody, null));
+                    notifyPage("Email verified and signed in.", true);
+                    return;
+                }
                 String code = uri.getQueryParameter("code");
-                if (code == null) throw new IllegalStateException("Google did not return an authorization code.");
+                if (code == null) throw new IllegalStateException("No email verification token or Google authorization code was returned.");
                 String verifier = activity.getSharedPreferences("shared_supabase_auth", 0)
                     .getString("pkce_verifier", null);
                 if (verifier == null) throw new IllegalStateException("Sign-in expired. Please try again.");
