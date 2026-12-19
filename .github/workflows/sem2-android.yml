@@ -1,18 +1,17 @@
-name: SEM2 Reader — Extract Text and Build APK
+name: SEM2 Reader — Build APK
 on:
   workflow_dispatch:
   push:
     paths:
       - "source_materials/**"
       - "app/**"
-      - "scripts/**"
       - "*.gradle"
       - "gradle.properties"
       - ".github/workflows/sem2-android.yml"
 permissions:
   contents: read
 jobs:
-  extract-and-build:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,15 +22,17 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - name: Install OCR and document extraction tools
+      - name: Check course library
         run: |
-          sudo apt-get update
-          sudo apt-get install -y poppler-utils tesseract-ocr
-          python -m pip install python-pptx python-docx
-      - name: Extract PDF, PowerPoint and Word text (OCR scanned PDFs)
-        run: python scripts/extract_course_text.py
-      - name: Verify extracted course content
-        run: test -s app/src/main/assets/www/data/extracted_course_text.md
+          if [ -s app/src/main/assets/www/data/extracted_course_text.md ]; then
+            echo "Packaged course text found."
+          elif [ -s source_materials/extracted_course_text.md ]; then
+            cp source_materials/extracted_course_text.md app/src/main/assets/www/data/extracted_course_text.md
+            echo "Packaged extracted course text."
+          else
+            echo "::warning::Full course text is not yet in the repository. Reader, videos and quiz will build, but notes search remains unavailable."
+            printf '# Course library not yet installed\n\nThe course notes are not packaged in this build. Add source_materials/extracted_course_text.md and rebuild.\n' > app/src/main/assets/www/data/extracted_course_text.md
+          fi
       - name: Build installable debug APK
         run: gradle --no-daemon assembleDebug
       - uses: actions/upload-artifact@v4
