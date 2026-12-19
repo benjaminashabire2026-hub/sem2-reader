@@ -18,7 +18,7 @@ a{color:#b5e5ff}@media(min-width:700px){main{padding:26px}}
 </style></head><body>
 <header><h1>BENJVMIN243 · SEMESTER 2</h1><p>Botany + Biochemistry learning reader · Ben Study Companion</p></header>
 <main>
- <nav class="tabs"><button class="active" id="readTab">Course Reader</button><button id="videosTab">Video Lessons</button><button id="quizTab">Timed Quiz</button><button id="benTab">Ask Ben</button></nav>
+ <nav class="tabs"><button class="active" id="readTab">Course Reader</button><button id="videosTab">Video Lessons</button><button id="quizTab">Timed Quiz</button><button id="benTab">Ask Ben</button><button id="accountTab">Account</button></nav>
  <section id="reader"><p id="status">Loading extracted course content…</p><div class="tools"><select id="subjectFilter"><option value="All">All subjects</option><option>Botany</option><option>Biochemistry</option></select><input id="courseSearch" placeholder="Find a topic or keyword…" style="flex:1;min-width:180px"><button id="searchCourse">Find in notes</button><button id="loadNotes" class="primary">Import course notes</button><input id="notesFile" type="file" accept=".md,.txt,text/markdown,text/plain" hidden></div><div class="panel"><div id="content">Course notes will appear here when the extracted lecture text is packaged.</div></div></section>
  <section id="videos" hidden><p class="small">Embedded lessons stream from YouTube and require internet access.</p><div class="tabs" id="videoFilters"><button class="active" data-filter="All">All</button><button data-filter="Botany">Botany</button><button data-filter="Biochemistry">Biochemistry</button></div><div id="videoList"></div></section>
  <section id="quiz" hidden><div class="panel">
@@ -29,11 +29,31 @@ a{color:#b5e5ff}@media(min-width:700px){main{padding:26px}}
   <div style="display:flex;gap:10px;justify-content:space-between"><button id="restart">Restart</button><button class="primary" id="next" disabled>Next question</button></div><div id="result" hidden></div>
  </div></section>
  <section id="ben" hidden><div class="panel"><h2>Ask Ben about your lecture notes</h2><p class="small">Ben searches the packaged Botany and Biochemistry text and shows matching passages with their source headings. It does not invent answers when the notes do not contain a match.</p><div class="tools"><input id="benQuestion" placeholder="e.g. Explain sucrose synthesis…" style="flex:1;min-width:190px"><button class="primary" id="askBen">Ask Ben</button></div><div id="benAnswer" aria-live="polite">Ask a question to search your course materials.</div></div></section>
+ <section id="account" hidden><div class="panel">
+  <h2>BENJVMIN243 Account</h2>
+  <p class="small">Use the same account across SEM2 Reader and ECOCAUSAL AI. Account creation is optional for reading locally; sign in to establish your shared identity.</p>
+  <p id="authStatus" role="status">Checking account service…</p>
+  <div class="tools"><input id="authName" placeholder="Full name" autocomplete="name" style="flex:1;min-width:180px"></div>
+  <div class="tools"><input id="authEmail" type="email" placeholder="Email address" autocomplete="email" style="flex:1;min-width:180px"></div>
+  <div class="tools"><input id="authPassword" type="password" placeholder="Password (minimum 8 characters)" autocomplete="new-password" style="flex:1;min-width:180px"></div>
+  <div class="tools"><button class="primary" id="authRegister">Create account</button><button id="authLogin">Sign in</button><button id="authGoogle">Continue with Google</button></div>
+  <button id="authLogout">Sign out</button>
+  <p class="small">Email registration may require verification. Google sign-in becomes available once the Google OAuth provider is configured in the shared Supabase project.</p>
+ </div></section>
 </main>
 <script>
 const $=s=>document.querySelector(s);let courseText='',sections=[],quiz=null,activeQuestions=[],index=0,score=0,locked=false,remaining=20,clock=null;
-function tab(which){const v=which==='videos',q=which==='quiz',b=which==='ben';$('#reader').hidden=v||q||b;$('#videos').hidden=!v;$('#quiz').hidden=!q;$('#ben').hidden=!b;$('#readTab').classList.toggle('active',!v&&!q&&!b);$('#videosTab').classList.toggle('active',v);$('#quizTab').classList.toggle('active',q);$('#benTab').classList.toggle('active',b)}
-$('#readTab').onclick=()=>tab('read');$('#videosTab').onclick=()=>tab('videos');$('#quizTab').onclick=()=>tab('quiz');$('#benTab').onclick=()=>tab('ben');
+function tab(which){const v=which==='videos',q=which==='quiz',b=which==='ben',a=which==='account';$('#reader').hidden=v||q||b||a;$('#videos').hidden=!v;$('#quiz').hidden=!q;$('#ben').hidden=!b;$('#account').hidden=!a;$('#readTab').classList.toggle('active',!v&&!q&&!b&&!a);$('#videosTab').classList.toggle('active',v);$('#quizTab').classList.toggle('active',q);$('#benTab').classList.toggle('active',b);$('#accountTab').classList.toggle('active',a)}
+$('#readTab').onclick=()=>tab('read');$('#videosTab').onclick=()=>tab('videos');$('#quizTab').onclick=()=>tab('quiz');$('#benTab').onclick=()=>tab('ben');$('#accountTab').onclick=()=>tab('account');
+
+function authMessage(message){$('#authStatus').textContent=message}
+window.onNativeAuth=function(raw){try{const data=typeof raw==='string'?JSON.parse(raw):raw;authMessage(data.message+(data.email&&data.email!=='Not signed in'?' · '+data.email:''));}catch(e){authMessage('Authentication response received.')}};
+try{if(window.NativeAuth){const s=JSON.parse(NativeAuth.getStatus());authMessage(s.signedIn?'Signed in as '+s.email:'Not signed in');}else{authMessage('Account registration is available in the Android app.');}}catch(e){authMessage('Account service is unavailable in this preview.')}
+$('#authRegister').onclick=()=>{const n=$('#authName').value.trim(),e=$('#authEmail').value.trim(),p=$('#authPassword').value;if(!n||!e||p.length<8){authMessage('Enter your full name, valid email and a password of at least 8 characters.');return}if(!window.NativeAuth){authMessage('Open this feature in the Android app.');return}NativeAuth.signUp(n,e,p);authMessage('Submitting registration…')};
+$('#authLogin').onclick=()=>{const e=$('#authEmail').value.trim(),p=$('#authPassword').value;if(!e||!p){authMessage('Enter your email and password.');return}if(!window.NativeAuth){authMessage('Open this feature in the Android app.');return}NativeAuth.signIn(e,p);authMessage('Signing in…')};
+$('#authGoogle').onclick=()=>{if(window.NativeAuth)NativeAuth.launchGoogle();else authMessage('Open this feature in the Android app.')};
+$('#authLogout').onclick=()=>{if(window.NativeAuth)NativeAuth.signOut();else authMessage('Open this feature in the Android app.')};
+
 function parseSections(t){return t.split(/\n---\n/).map(x=>x.trim()).filter(Boolean).map(x=>({title:(x.match(/^# .+$/m)||['Course notes'])[0].replace(/^#\s*/,''),text:x.replace(/^# .+\n?/m,'').trim()}))}
 function loadCourseText(t,label){courseText=t;sections=parseSections(t);$('#status').textContent=label+' · '+sections.length+' source sections · '+t.split(/\s+/).length+' words';$('#content').textContent=t;renderCourseSearch()}
 const savedCourse=localStorage.getItem('sem2_course_text');
