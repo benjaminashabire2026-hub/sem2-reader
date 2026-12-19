@@ -18,7 +18,7 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
-import java.util.Base64;
+import android.util.Base64;
 
 public final class SupabaseAuthBridge {
     private static final String PROJECT_URL = "https://hwslyepdwhtgqdbvkzbo.supabase.co";
@@ -107,9 +107,9 @@ public final class SupabaseAuthBridge {
         try {
             byte[] random = new byte[32];
             new SecureRandom().nextBytes(random);
-            String verifier = Base64.getUrlEncoder().withoutPadding().encodeToString(random);
+            String verifier = Base64.encodeToString(random, Base64.URL_SAFE | Base64.NO_WRAP | Base64.NO_PADDING);
             byte[] digest = MessageDigest.getInstance("SHA-256").digest(verifier.getBytes(StandardCharsets.US_ASCII));
-            String challenge = Base64.getUrlEncoder().withoutPadding().encodeToString(digest);
+            String challenge = Base64.encodeToString(digest, Base64.URL_SAFE | Base64.NO_WRAP | Base64.NO_PADDING);
             activity.getSharedPreferences("shared_supabase_auth", 0).edit().putString("pkce_verifier", verifier).apply();
             String url = PROJECT_URL + "/auth/v1/authorize?provider=google&redirect_to=" +
                 URLEncoder.encode(REDIRECT_URI, "UTF-8") + "&code_challenge=" +
