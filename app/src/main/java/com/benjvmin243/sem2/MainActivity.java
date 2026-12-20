@@ -47,6 +47,7 @@ public class MainActivity extends Activity {
                 pageReady = true;
                 webView.evaluateJavascript("window.onNativeAuth && window.onNativeAuth(JSON.stringify({success:true,message:'Account service ready',email:'Not signed in'}))", null);
                 if (getIntent() != null && getIntent().getData() != null) authBridge.handleCallback(getIntent().getData());
+                else authBridge.restoreSession();
             }
             @Override public android.webkit.WebResourceResponse shouldInterceptRequest(
                 WebView view, android.webkit.WebResourceRequest request) {
