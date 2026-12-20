@@ -70,7 +70,7 @@ public final class SupabaseAuthBridge {
   byte[] digest=MessageDigest.getInstance("SHA-256").digest(verifier.getBytes(StandardCharsets.US_ASCII));
   String challenge=Base64.encodeToString(digest,Base64.URL_SAFE|Base64.NO_WRAP|Base64.NO_PADDING);store.put("pkce_verifier",verifier);
   String u=URL_BASE+"/auth/v1/authorize?provider=google&redirect_to="+URLEncoder.encode(REDIRECT,"UTF-8")+
-   "&code_challenge="+URLEncoder.encode(challenge,"UTF-8")+"&code_challenge_method=s256";
+   "&code_challenge="+URLEncoder.encode(challenge,"UTF-8")+"&code_challenge_method=S256";
   activity.startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(u)));notifyPage("Opening Google sign-in…",true);
  }catch(Exception e){notifyPage(e.getMessage(),false);}}
  public void handleCallback(Uri uri){if(uri==null||!"sem2reader".equals(uri.getScheme())||!"auth".equals(uri.getHost()))return;
